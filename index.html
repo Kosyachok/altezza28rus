@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toyota Altezza</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #2c3e50, #4ca1af);
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    select, button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        background: #ff6b6b;
+        color: white;
+        transition: transform 0.2s, background 0.2s;
+    }
+    select:hover, button:hover {
+        transform: scale(1.05);
+        background: #ff3b3b;
+    }
+    .info-box {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(0,0,0,0.3);
+        border-radius: 10px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        transition: all 0.5s ease;
+    }
+    .info-box img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin-top: 15px;
+        transition: transform 0.3s;
+    }
+    .info-box img:hover {
+        transform: scale(1.05);
+    }
+    .gallery-controls {
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+<h1>Toyota Altezza</h1>
+<p>Выберите комплектацию и смотрите варианты тюнинга легендарной Toyota Altezza.</p>
+
+<div>
+    <select id="trimSelect" onchange="showTrim(this.value)">
+        <option value="">Выберите комплектацию</option>
+        <option value="base">Базовая комплектация</option>
+        <option value="sports">Спортивная комплектация</option>
+        <option value="tuning">Тюнинг</option>
+    </select>
+</div>
+
+<div class="info-box" id="infoBox">
+    <p>Выберите вариант выше, чтобы увидеть информацию.</p>
+</div>
+
+<script>
+const trims = {
+    "base": {
+        title: "Базовая комплектация Toyota Altezza",
+        description: "Базовая версия с двигателем 2.0L, задним приводом и комфортной комплектацией.",
+        images: ["https://wroom.ru/cars/toyota/altezza"]
+    },
+    "sports": {
+        title: "Спортивная комплектация Toyota Altezza",
+        description: "Спортивная версия с более мощным двигателем, подвеской и спортивными дисками.",
+        images: ["https://www.idtuning.ru/tuning/bodykit/toyota/altezza/wald/bodykit.html"]
+    },
+    "tuning": {
+        title: "Варианты тюнинга Toyota Altezza",
+        description: "Популярные варианты тюнинга: аэродинамический обвес, заниженная подвеска, спортивные диски, кастомная окраска.",
+        images: [
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdCz2xvStYm9uxnEoggwurIRpo5jyo_VsrOQ&s",
+            "https://cdn.motor1.com/images/mgl/6xk2o/s1/toyota-altezza-tuning.jpg",
+            "https://i.pinimg.com/originals/3b/42/1c/3b421c66ee35f5c2c0327c6de0f9c0f3.jpg"
+        ]
+    }
+};
+
+let currentImageIndex = 0;
+
+function showTrim(type) {
+    const infoBox = document.getElementById("infoBox");
+    if (!type) {
+        infoBox.innerHTML = "<p>Выберите вариант выше, чтобы увидеть информацию.</p>";
+        return;
+    }
+    const trim = trims[type];
+    currentImageIndex = 0;
+
+    if (trim.images.length > 1) {
+        infoBox.innerHTML = `
+            <h2>${trim.title}</h2>
+            <p>${trim.description}</p>
+            <img id="trimImage" src="${trim.images[0]}" alt="${trim.title}">
+            <div class="gallery-controls">
+                <button onclick="prevImage('${type}')">◀ Предыдущая</button>
+                <button onclick="nextImage('${type}')">Следующая ▶</button>
+            </div>
+        `;
+    } else {
+        infoBox.innerHTML = `
+            <h2>${trim.title}</h2>
+            <p>${trim.description}</p>
+            <img src="${trim.images[0]}" alt="${trim.title}">
+        `;
+    }
+}
+
+function nextImage(type) {
+    const images = trims[type].images;
+    currentImageIndex = (currentImageIndex + 1) % images.length;
+    document.getElementById("trimImage").src = images[currentImageIndex];
+}
+
+function prevImage(type) {
+    const images = trims[type].images;
+    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+    document.getElementById("trimImage").src = images[currentImageIndex];
+}
+</script>
+</body>
+</html>
